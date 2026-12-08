@@ -18,28 +18,51 @@
 <a class="download" href="Coyote-Blaster-Android-0.14.3-37.apk" download>Download APK · 0.14.3 (37)</a>
 <p><small>Requires Android 8.0 or later.</small></p>
 </header>
-<section>
+<nav aria-label="On this page" style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;padding-top:1rem">
+<a href="#install">Install</a><a href="#connect">Connect</a><a href="#autopilot">Auto-Pilot</a><a href="#troubleshooting">Troubleshooting</a><a href="#release">Release notes</a>
+</nav>
+<section id="install">
 <h2>Install on Android</h2>
 <ol>
-<li>Download and open the APK on your Android phone.</li>
-<li>If Android asks, allow installation from the browser or file manager you used. Then open the APK again and tap <strong>Install</strong>.</li>
-<li>Launch <strong>Coyote Blaster Furious Test</strong>. This download uses the development signing key and updates earlier Furious Test builds. It can sit alongside a separately signed Coyote Blaster installation.</li>
+<li>On Android 8.0 or later, tap <strong>Download APK</strong> above. Open the download notification or find the APK in the <strong>Downloads</strong> folder.</li>
+<li>If Android asks, open <strong>Settings</strong> from the prompt and allow installation from the browser or file manager you used. Return to the installer and tap <strong>Install</strong>.</li>
+<li>Open <strong>Coyote Blaster Furious Test</strong> from the app drawer. Build 37 installs over earlier Furious Test builds signed with the same key. A separately signed Coyote Blaster installation uses its own app entry.</li>
 </ol>
 </section>
-<section>
-<h2>Connect and play</h2>
+<section id="connect">
+<h2>Connect a Coyote V3 and play FapTap</h2>
 <ol>
-<li>Turn on your Coyote V3 and your phone’s Bluetooth. In <strong>Connection</strong>, select <strong>Bluetooth V3</strong> and tap <strong>Connect · start at zero</strong>. Grant Nearby Devices access if Android prompts you.</li>
-<li>Tap <strong>Connect to FapTap</strong> in the FapTap connection section. If automatic linking fails, open <strong>Connect → Intiface</strong> on the FapTap page and use <strong>Copy Intiface address</strong> in the app.</li>
-<li>Start a video with pattern playback. Set the intensity for each channel. Use <strong>Pause</strong> to pause output or <strong>STOP</strong> to end output.</li>
+<li>Turn on your Coyote V3 and your phone’s Bluetooth. Open <strong>Connection</strong>, select <strong>Bluetooth V3</strong>, and tap <strong>Connect · start at zero</strong>. Allow Nearby Devices access when prompted. Wait for <strong>READY</strong> after the zero-output check.</li>
+<li>Expand <strong>FapTap connection</strong> and tap <strong>Connect to FapTap</strong>. This opens or reuses the in-app page and tries to link its Intiface panel to the local bridge. Wait for <strong>FapTap connected</strong>.</li>
+<li>Open a video with a pattern and start playback. Set A and B with their intensity controls. <strong>Target</strong> is the requested level. <strong>Actual</strong> reflects the latest level confirmed by the device.</li>
+<li>To change how playback is routed, tap the <strong>Playback</strong> mapping button. <strong>Alternating A/B</strong> routes each position to one channel at a time. <strong>A only</strong> or <strong>B only</strong> silences the other channel.</li>
 </ol>
+<h3>Link FapTap manually</h3>
+<p>Enable the bridge in the app and tap <strong>Copy Intiface address</strong>. On the FapTap page inside the app, open <strong>Connect → Intiface</strong>, paste the address, and tap <strong>Connect</strong>. The FapTap link and the V3 Bluetooth connection are separate.</p>
 </section>
-<section>
-<h2>Auto-Pilot and fullscreen</h2>
-<p>Choose Gentle, Flow, Intense, Furious, or Alternating in <strong>Auto-Pilot Settings</strong>. In portrait fullscreen, scroll below the frequency controls. Hold either intensity handle before dragging to set the minimum or maximum for that channel. Use <strong>Mild–Spicy</strong> to adjust how quickly and strongly Auto-Pilot varies within those ranges.</p>
-<p>Switching back to FapTap sets each channel’s target to its Auto-Pilot minimum.</p>
+<section id="autopilot">
+<h2>Use Auto-Pilot in portrait fullscreen</h2>
+<ol>
+<li>Tap <strong>Fullscreen</strong> below the in-app browser. Use the frequency rail and its lower Min and Max handles to set each channel’s frequency range.</li>
+<li>Tap the <strong>Auto-Pilot</strong> button to cycle through Gentle, Flow, Intense, Furious, and Alternating. You can also select a mode directly in <strong>Auto-Pilot Settings</strong>. Alternating switches output between A and B without relying on video patterns.</li>
+<li>Scroll below the mode button to find the blue A and green B intensity ranges. Press and hold a Min or Max handle until it unlocks, then drag. These values are saved for each channel.</li>
+<li>Move <strong>Mild–Spicy</strong> toward Spicy for faster, stronger variations within the configured ranges. At full Spicy, A and B mirror each other’s intensity targets relative to their own ranges, and the frequency holds at the upper end for longer.</li>
+<li>Tap <strong>Use FapTap</strong> to return to video control. Output passes through zero and uses each channel’s saved Auto-Pilot minimum as the starting target.</li>
+</ol>
+<p><strong>Pause</strong> silences output and retains settings for <strong>Resume</strong>. <strong>STOP</strong> zeros the targets and ends output.</p>
 </section>
-<section>
+<section id="troubleshooting">
+<h2>Troubleshooting</h2>
+<dl>
+<dt><strong>Try the controls without hardware</strong></dt>
+<dd>Choose <strong>Simulation</strong> in Connection and tap <strong>Connect · start at zero</strong>. Use Auto-Pilot to see the app’s intensity readings and controls without a Bluetooth device.</dd>
+<dt><strong>Video plays but output stays silent</strong></dt>
+<dd>Check that the V3 is ready, the Intiface bridge is linked, the video has an active pattern, and the channel targets are above zero. During a gap, the envelopes are silent. If the socket closes, build 37 tries to reconnect on the same page and waits for fresh pattern data before restoring output.</dd>
+<dt><strong>APK won’t update an installed copy</strong></dt>
+<dd>Android requires matching signing keys when updating an existing package. This download updates earlier Furious Test builds signed with the same key.</dd>
+</dl>
+</section>
+<section id="release">
 <h2>Build 37 release notes</h2>
 <ul>
 <li>Same-page FapTap reconnect attempts retain channel settings and wait silently for fresh pattern data.</li>
