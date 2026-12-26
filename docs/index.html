@@ -28,7 +28,7 @@
 <small>Offline editing and playback · optional relay check · <a href="#composer">Trace your first video</a></small>
 <div><a class="download plus" href="Coyote-Blaster-Plus-1.50.0.apk" download>Download Plus · 1.50.0</a></div>
 <small>Hypno Lab, Web Player and stereo audio · <a href="#plus">Get started with Plus</a></small>
-<div><a class="download" href="Coyote-Blaster-Android-0.17.0.apk" download>Download Original · 0.17.0</a></div>
+<div><a class="download" href="Coyote-Blaster-Android-0.18.0.apk" download>Download Original · 0.18.0</a></div>
 <div><small>Requires Android 8.0 or later</small></div>
 </div>
 <aside class="device">
@@ -48,11 +48,13 @@
 <p>Disconnect first. Open Channel balance &amp; profiles. Save a named profile or copy its balance code. In another app, choose Paste balance code, preview the four values and save for the next connection. The code contains no output levels. Balance settings can persist on the V3. Start at zero and check limits after any change.</p>
 <h3>Try 20 additional DG patterns</h3>
 <ul>
-<li><strong>Original</strong> · In Connection, connect in simulation, resume at zero and choose DG pulse library. Stop any active source first. Each cycle runs for six seconds.</li>
+<li><strong>Original</strong> · Open <strong>Auto-Pilot Settings → DG patterns</strong> to repeat one pattern or choose <strong>Cycle all</strong>. The same controls appear in portrait fullscreen. <a href="#dg-pilot">How to use DG Auto-Pilot</a>.</li>
 <li><strong>Plus</strong> · Look for DG in the Pilot pattern library. Channel B runs a quarter cycle ahead of A in these stereo patterns. The Web tab supports FapTap and Funscript.org. Hypno offers mix comparisons and local suggestions.</li>
 <li><strong>Composer</strong> · Select a video region and choose Stamp library pattern to fit a DG curve to the current lane. The frequency track stays separate.</li>
 </ul>
 <p>These intensity curves are adapted from <a href="https://github.com/dungeonlab-open/dglab-kit">DG-LAB Kit</a>. Frequency follows each app’s settings. The original data, conversion script and GPL-3.0 license are bundled under <code>assets/dg-pulses</code> in each APK.</p>
+<h3>XToys webhook · Plus only</h3>
+<p>In Plus open XToys → Try demo for simulated input. For a live link, open the <a href="https://xtoys.app/scripts/-P9gnPWGB6tNwrPIN3Ak">Beautiful Estim script</a> in XToys on a second device. Select Panel in Plus, paste the private Webhook ID and tap Link XToys. Start or restart the script and watch for <code>be-set</code> messages. Check the preview and local limits before starting with the banner. Leaving the tab disconnects the link. Keep the ID private. Anyone with it may be able to send commands.</p>
 <h3>Optional DG-LAB 4 relay check</h3>
 <p>With Bluetooth disconnected, enter a trusted V4 relay URL beginning with <code>wss://</code>. Scan the temporary QR code using DG-LAB 4 on a second device. The check displays the initial count of connected devices and sends no output commands. The relay can see connection and device information. Composer now includes internet permission for this optional check. Editing and playback still work offline.</p>
 <p>Automated tests cover simulated playback and protocol handling. Physical V3 playback, live relay pairing and signed-in website playback have not been verified for these builds. <a href="SHA256SUMS.txt">APK checksums</a></p>
@@ -63,7 +65,7 @@
 <li>On Android 8.0 or later, choose <strong>Download Composer</strong>, <strong>Download Plus</strong> or <strong>Download Original</strong> above. Open the download notification or find the APK in the <strong>Downloads</strong> folder.</li>
 <li>If Android asks, open <strong>Settings</strong> from the prompt and allow installation from the browser or file manager you used. Return to the installer and tap <strong>Install</strong> or <strong>Update</strong> for a compatible installed copy. You can turn the install permission back off afterward.</li>
 <li>Composer installs separately. Plus 1.50.0 can update the Plus 1.1.0 download from this site. Check the app name before installing. If Android refuses an update, back up your projects before attempting any reinstall.</li>
-<li>For the original, open <strong>Coyote Blaster</strong> from the app drawer. Build 40 installs over earlier Furious Test builds signed with the same key. A separately signed Coyote Blaster installation uses its own app entry.</li>
+<li>For the original, open <strong>Coyote Blaster</strong> from the app drawer. Build 41 installs over earlier Furious Test builds signed with the same key. A separately signed Coyote Blaster installation uses its own app entry.</li>
 </ol>
 </section>
 <section class="section guide" id="composer">
@@ -122,6 +124,15 @@
 </section>
 <section class="section guide" id="autopilot">
 <h2>Use Auto-Pilot in portrait fullscreen</h2>
+<h3 id="dg-pilot">Original 0.18.0 · DG patterns</h3>
+<p>The DG library has moved from Connection to Auto-Pilot Settings. Try Simulation first. Unlink FapTap and stop audio before starting from idle. Connect or resume at zero and check the Auto-Pilot ranges for A and B before choosing a pattern. Selecting a pattern starts playback using those ranges.</p>
+<ul>
+<li>Tap <strong>DG patterns</strong> to choose one pattern on repeat. Use <strong>Prev</strong> and <strong>Next</strong> to move through the list.</li>
+<li><strong>Cycle all</strong> advances every six seconds, wraps after all 20, and continues until stopped. <strong>Repeat this</strong> keeps the current pattern. Pause holds your place.</li>
+<li>The display shows the pattern name and its number out of 20. In portrait fullscreen, tap the active DG button to skip ahead or hold it to turn off Auto-Pilot. Use STOP to end all output.</li>
+<li>DG preserves silent steps and uses local frequency settings. The six-second timing stays fixed across Mild to Spicy settings.</li>
+</ul>
+<h3>Other Auto-Pilot modes</h3>
 <ol>
 <li>Tap <strong>Fullscreen</strong> below the in-app browser. Use the frequency rail and its lower Min and Max handles to set each channel’s frequency range.</li>
 <li>Tap the <strong>Auto-Pilot</strong> button to cycle through Gentle, Flow, Intense, Furious, and Alternating. You can also select a mode directly in <strong>Auto-Pilot Settings</strong>. Alternating switches output between A and B without relying on video patterns.</li>
