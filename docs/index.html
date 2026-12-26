@@ -15,7 +15,7 @@
 <body>
 <header class="wrap bar">
 <a class="brand" href="./">Coyote Blaster</a>
-<nav aria-label="On this page"><a href="#composer">Composer</a><a href="#plus">Plus</a><a href="#features">Original</a><a href="#install">Install</a><a href="#connect">Connect</a><a href="#troubleshooting">Help</a></nav>
+<nav aria-label="On this page"><a href="#composer">Composer</a><a href="#plus">Plus</a><a href="#features">Original</a><a href="#install">Install</a><a href="#connect">Connect</a><a href="#tools">Device tools</a><a href="#troubleshooting">Help</a></nav>
 </header>
 <main>
 <div class="hero">
@@ -24,11 +24,11 @@
 <div class="platform">Android · Coyote V3</div>
 <h1>Coyote <span>Blaster</span></h1>
 <p>Draw two tracks over a video in Composer, follow stereo audio in Plus or use the original FapTap player.</p>
-<div><a class="download" style="background:#c8b6ff" href="Coyote-Composer-1.4.0.apk" download>Download Composer · 1.4.0</a></div>
-<small>Standalone offline editor and player · <a href="#composer">Trace your first video</a></small>
-<div><a class="download plus" href="Coyote-Blaster-Plus-1.41.0.apk" download>Download Plus · 1.41.0</a></div>
-<small>Stereo audio, Pilot and Cinema · <a href="#plus">Get started with Plus</a></small>
-<div><a class="download" href="Coyote-Blaster-Android-0.14.3-37.apk" download>Download Original · 0.14.3 (37)</a></div>
+<div><a class="download" style="background:#c8b6ff" href="Coyote-Composer-1.7.0.apk" download>Download Composer · 1.7.0</a></div>
+<small>Offline editing and playback · optional relay check · <a href="#composer">Trace your first video</a></small>
+<div><a class="download plus" href="Coyote-Blaster-Plus-1.50.0.apk" download>Download Plus · 1.50.0</a></div>
+<small>Hypno Lab, Web Player and stereo audio · <a href="#plus">Get started with Plus</a></small>
+<div><a class="download" href="Coyote-Blaster-Android-0.17.0.apk" download>Download Original · 0.17.0</a></div>
 <div><small>Requires Android 8.0 or later</small></div>
 </div>
 <aside class="device">
@@ -39,13 +39,31 @@
 </div>
 </div>
 <div class="wrap">
+<section class="section guide" id="tools">
+<h2>New in all three apps</h2>
+<p>Find <strong>Device tools</strong> under Connection in Original, under Tune in Plus, or tap Tools on Composer’s top bar. Try simulation before connecting hardware.</p>
+<h3>Check the signal</h3>
+<p>Compare target and reported A/B levels on the device’s 0–200 scale. Inspect requested and encoded Hz, the last four V3 period codes, frame timing and acknowledgement delay. Script counts help distinguish missing position data from a Bluetooth issue. Values describe commands and device reports, not measured electrical output. Stop playback to share a text report.</p>
+<h3>Move a balance profile between apps</h3>
+<p>Disconnect first. Open Channel balance &amp; profiles. Save a named profile or copy its balance code. In another app, choose Paste balance code, preview the four values and save for the next connection. The code contains no output levels. Balance settings can persist on the V3. Start at zero and check limits after any change.</p>
+<h3>Try 20 additional DG patterns</h3>
+<ul>
+<li><strong>Original</strong> · In Connection, connect in simulation, resume at zero and choose DG pulse library. Stop any active source first. Each cycle runs for six seconds.</li>
+<li><strong>Plus</strong> · Look for DG in the Pilot pattern library. Channel B runs a quarter cycle ahead of A in these stereo patterns. The Web tab supports FapTap and Funscript.org. Hypno offers mix comparisons and local suggestions.</li>
+<li><strong>Composer</strong> · Select a video region and choose Stamp library pattern to fit a DG curve to the current lane. The frequency track stays separate.</li>
+</ul>
+<p>These intensity curves are adapted from <a href="https://github.com/dungeonlab-open/dglab-kit">DG-LAB Kit</a>. Frequency follows each app’s settings. The original data, conversion script and GPL-3.0 license are bundled under <code>assets/dg-pulses</code> in each APK.</p>
+<h3>Optional DG-LAB 4 relay check</h3>
+<p>With Bluetooth disconnected, enter a trusted V4 relay URL beginning with <code>wss://</code>. Scan the temporary QR code using DG-LAB 4 on a second device. The check displays the initial count of connected devices and sends no output commands. The relay can see connection and device information. Composer now includes internet permission for this optional check. Editing and playback still work offline.</p>
+<p>Automated tests cover simulated playback and protocol handling. Physical V3 playback, live relay pairing and signed-in website playback have not been verified for these builds. <a href="SHA256SUMS.txt">APK checksums</a></p>
+</section>
 <section class="section guide" id="install">
 <h2>Install on Android</h2>
 <ol>
 <li>On Android 8.0 or later, choose <strong>Download Composer</strong>, <strong>Download Plus</strong> or <strong>Download Original</strong> above. Open the download notification or find the APK in the <strong>Downloads</strong> folder.</li>
 <li>If Android asks, open <strong>Settings</strong> from the prompt and allow installation from the browser or file manager you used. Return to the installer and tap <strong>Install</strong> or <strong>Update</strong> for a compatible installed copy. You can turn the install permission back off afterward.</li>
-<li>Composer installs separately. Plus 1.41.0 can update the Plus 1.1.0 download from this site. Check the app name before installing. If Android refuses an update, back up your projects before attempting any reinstall.</li>
-<li>For the original, open <strong>Coyote Blaster Furious Test</strong> from the app drawer. Build 37 installs over earlier Furious Test builds signed with the same key. A separately signed Coyote Blaster installation uses its own app entry.</li>
+<li>Composer installs separately. Plus 1.50.0 can update the Plus 1.1.0 download from this site. Check the app name before installing. If Android refuses an update, back up your projects before attempting any reinstall.</li>
+<li>For the original, open <strong>Coyote Blaster</strong> from the app drawer. Build 40 installs over earlier Furious Test builds signed with the same key. A separately signed Coyote Blaster installation uses its own app entry.</li>
 </ol>
 </section>
 <section class="section guide" id="composer">
@@ -61,7 +79,7 @@
 <h3>Check playback before connecting</h3>
 <p>Open <strong>Play → Sim</strong> to rehearse. MAX sets each channel’s ceiling. LIVE shows the reported level. Tap Step to cycle through 1, 2 and 5. Use <strong>‹ Edit</strong> to return to the timeline.</p>
 <p><strong>Connect &amp; play can start output at the selected levels without another prompt.</strong> Disconnect Sim and other V3 apps first. Set both MAX values to zero, follow the manufacturer’s safety guidance and keep the physical stop control accessible. Allow Bluetooth access when prompted. Pause retains the levels for Resume. STOP requests zero and clears both levels. If the link fails, stop the device directly. Live hardware playback has not been verified.</p>
-<a class="download" href="Coyote-Composer-1.4.0.apk" download>Download Composer · 1.4.0</a>
+<a class="download" href="Coyote-Composer-1.7.0.apk" download>Download Composer · 1.7.0</a>
 </section>
 <section class="section guide" id="plus">
 <h2>Plus · Try stereo audio</h2>
@@ -71,7 +89,7 @@
 <li><strong>System audio</strong> — On Android 10 or later, play audio in another app that allows capture. Choose <strong>Audio → Start system</strong> and review Android’s permissions. Outside Simulation this can connect to a V3 and start following sound automatically. Protected media may stay silent.</li>
 </ul>
 <p>Start with A and B at zero. Seeking or muting can pause output temporarily. Playback can restore retained levels. Use <strong>STOP</strong> to end output.</p>
-<a class="download plus" href="Coyote-Blaster-Plus-1.41.0.apk" download>Download Plus · 1.41.0</a>
+<a class="download plus" href="Coyote-Blaster-Plus-1.50.0.apk" download>Download Plus · 1.50.0</a>
 </section>
 <section class="section" id="features">
 <h2>Coyote Blaster Original</h2>
@@ -119,13 +137,13 @@
 <dt><strong>Try the controls without hardware</strong></dt>
 <dd>Choose <strong>Simulation</strong> in Connection and tap <strong>Connect · start at zero</strong>. Use Auto-Pilot to see the app’s intensity readings and controls without a Bluetooth device.</dd>
 <dt><strong>Video plays but output stays silent</strong></dt>
-<dd>Check that the V3 is ready, the Intiface bridge is linked, the video has an active pattern, and the channel targets are above zero. During a gap, the envelopes are silent. If the socket closes, build 37 tries to reconnect on the same page and waits for fresh pattern data before restoring output.</dd>
+<dd>Check that the V3 is ready, the Intiface bridge is linked, the video has an active pattern, and the channel targets are above zero. During a gap, the envelopes are silent. If the socket closes, the player tries to reconnect on the same page and waits for fresh pattern data before restoring output.</dd>
 <dt><strong>APK won’t update an installed copy</strong></dt>
 <dd>Android requires matching signing keys when updating an existing package. The original download updates earlier Furious Test builds signed with the same key.</dd>
 </dl>
 </section>
 <section class="section guide" id="release">
-<h2>Original · Build 37 release notes</h2>
+<h2>Original · Earlier features</h2>
 <ul>
 <li>Same-page FapTap reconnect attempts retain channel settings and wait silently for fresh pattern data.</li>
 <li>Alternating Auto-Pilot switches output between channels A and B. At full Spicy, channel B’s intensity target mirrors A across each channel’s configured range.</li>
